@@ -8,15 +8,21 @@ Work in Progress
 
 ## Repository Structure
 
-```python
-manage.py      # Django development tool
-conreq/        # Main Django application
-conreq/apps    # Django sub-applications (ex. unique tabs within Conreq)
-conreq/core    # Python back-end core functionality
-resources/     # Branding Photoshop files and other miscellaneous files
-static/        # CSS, JavaScript, and Images
-templates/     # HTML templates used by Django to generate web pages
-```
+`manage.py` - Django development tool _(ex. running the development web server, creating databases, creating the admin user)_<br/>
+
+`conreq/` - Main Django application<br/>
+`conreq/settings.py` - Django boot-time settings<br/>
+`conreq/wsgi.py` - Django HTTP handler _(forwards page renders based on what is contained within `urls.py`)_<br/>
+`conreq/urls.py` - Django HTTP URL path interpreter _(uses a sub-application's `urls.py` and `views.py` to render HTML)_<br/>
+`conreq/asgi.py` - Django Websocket handler _(currently forwards requests to `websockets.py`)_<br/>
+`conreq/websockets.py` - Django Websocket command interpreter _(determines a websocket response based on what command was provided)_<br/>
+
+`conreq/apps` - Django sub-applications _(ex. unique tabs within Conreq)_<br/>
+`conreq/core` - Core back-end functionality _(ex. request logic, content discovery logic)_<br/>
+
+`resources/` - Branding and other miscellaneous files<br/>
+`static/` - CSS, JavaScript, and Image files<br/>
+`templates/` - HTML templates used by sub-application's `views.py` to generate web pages<br/>
 
 ## Top Level Explanation
 
