@@ -30,7 +30,7 @@ Work in Progress
 
 Work in Progress
 
-## How to make Conreq plug-ins
+## How to Make Conreq Plugins
 
 Work in Progress
 
