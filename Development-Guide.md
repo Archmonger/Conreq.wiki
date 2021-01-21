@@ -30,7 +30,7 @@ Work in Progress
 
 Work in Progress
 
-## Core Functionality File Descriptions
+## How to make Conreq plug-ins
 
 Work in Progress
 
