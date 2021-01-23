@@ -1,9 +1,5 @@
 This guide is intended to help developers gain an understanding of how the code in Conreq works together to make a functional application.
 
-## Setup Guide
-
-Work in Progress
-
 ## Repository Structure
 
 `conreq/` - Main Django application<br/>
@@ -22,15 +18,24 @@ Work in Progress
 `manage.py` - Django development tool _(runs the development web server, initialize the databases, etc)_<br/>
 `resources/` - Branding and other miscellaneous files<br/>
 
-## Top Level Explanation
+## Fundamental Django Design (Example Flow)
+1. The browser enters a Conreq web address
+2. Django checks what app this path belongs to by comparing the URL path (let's use the example of /discover/) with what is contained in `conreq/urls.py`
+3. Django will determine /discover/ belongs to `conreq/apps/discover/urls.py` based on our configuration.
+4. Django will check if the path continues deeper (ex. /discover/tv) by checking `conreq/apps/discover/urls.py`
+5. Django will create the HTML (a "Django View") by running the functions contained within `conreq/apps/discover/views.py`
+6. The Django view will return a HTTP response, and the built-in webserver will forward that to the browser
 
-Work in Progress
+**Extra Description:** Almost all of the Conreq back-end "logic" will trace back to a `views.py` file. Within this one file we import all sorts functions to help us get the job done, most of which are located within `conreq/utils/` and `conreq/core/`.
 
-## Functional Flow
+## The Conreq Viewport Rendering Engine
+Currently, the viewport (current tab you're on) is dynamically rendered through detecting when the URL hash (ex `#/settings/server/`) changes. When a change is detected, the browser will fetch whatever HTML would have been at `/settings/server/` and will paste that into the viewport.
 
-Work in Progress
+The detection of page change, and configuring whatever JavaScript needs to be run on first render, is handled by `/conreq/js/viewport.js`.
+
+The back-and-forth communication of saying "Hey, I'm at this page gimme some HTML" and "Here's your HTML!" is currently handled through websocket communication between these two files `conreq/static/js/client_websocket.js` and `conreq/utils/server_websocket.py`
 
 ## How to Make Conreq Plugins
 
-Work in Progress
+Work in Progress, framework is not yet in place.
 
