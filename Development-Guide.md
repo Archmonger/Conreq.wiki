@@ -33,7 +33,15 @@ Currently, the viewport (current tab you're on) is dynamically rendered through 
 
 The detection of page change, and configuring whatever JavaScript needs to be run on first render, is handled by `/conreq/js/viewport.js`.
 
-The back-and-forth communication of saying "Hey, I'm at this page gimme some HTML" and "Here's your HTML!" is currently handled through websocket communication between these two files `conreq/static/js/client_websocket.js` and `conreq/utils/server_websocket.py`
+## The Conreq Modal Rendering Engine
+
+Modals (pop up boxes) that appear on the page is currently handled through websocket communication between these two files `conreq/static/js/client_websocket.js` and `conreq/utils/server_websocket.py`.
+
+The communication process goes something like this...
+
+`conreq/static/js/client_websocket.js`: "Hey server, I need a modal for the movie ____"
+
+`conreq/utils/server_websocket.py`: "Alright, here's your modal!"
 
 ## How to Make Conreq Plugins
 
