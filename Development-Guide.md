@@ -29,19 +29,21 @@ This guide is intended to help developers gain an understanding of how the code 
 **Extra Description:** Almost all of the Conreq back-end "logic" will trace back to a `views.py` file. Within this one file we import all sorts functions to help us get the job done, most of which are located within `conreq/utils/` and `conreq/core/`.
 
 ## The Conreq Viewport Rendering Engine
-Currently, the viewport (current tab you're on) is dynamically rendered through detecting when the URL hash (ex `#/settings/server/`) changes. When a change is detected, the browser will fetch whatever HTML would have been at `/settings/server/` and will paste that into the viewport.
+Currently, the viewport (current tab you're on) is dynamically rendered through detecting when the URL hash (ex `#/settings/server/`) changes. When a change is detected, the browser will fetch whatever HTML would have been at `/settings/server/` and will inject that into the viewport.
 
-The detection of page change, and configuring whatever JavaScript needs to be run on first render, is handled by `/conreq/js/viewport.js`.
+The anything related to loading the viewport is handled by `/conreq/js/viewport.js`.
 
-## The Conreq Modal Rendering Engine
+_Note: All injected HTML is passed through `DOMPurify`, so therefore cannot contain potentially insecure elements such as iframes or JavaScript._
 
-Modals (pop up boxes) that appear on the page is currently handled through websocket communication between these two files `conreq/static/js/client_websocket.js` and `conreq/utils/server_websocket.py`.
+## Conreq Modal Rendering
 
-The communication process goes something like this...
+Modals (pop up boxes) that appear on the page are rendered in a similar way to the viewport, but renders occur on click events rather than URL-change events. These events exist within `modal.js` and are configured when ever the viewport has been refreshed.
 
-`conreq/static/js/client_websocket.js`: "Hey server, I need a modal for the movie ____"
+Buttons that can create a modal will contain a `data-modal-url` value, which contains the URL endpoint to the modal. The client browser will fetch the HTML from that URL then turn that into a modal.
 
-`conreq/utils/server_websocket.py`: "Alright, here's your modal!"
+All modals are injected into the single `#modal-container` that exists on the page from first-load.
+
+_Note: All injected HTML is passed through `DOMPurify`, so therefore cannot contain potentially insecure elements such as iframes or JavaScript._
 
 ## How to Make Conreq Plugins
 
