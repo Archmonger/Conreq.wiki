@@ -7,11 +7,11 @@ This guide is intended to help developers gain an understanding of how the code 
 `conreq/urls.py` - HTTP URL path handler _(relies on the `urls.py` and `views.py` within `conreq/apps/*` to render HTML)_<br/>
 `conreq/asgi.py` - Websocket path handler<br/>
 `conreq/utils/server_websockets.py` - Back-end websocket commands _(sends/receives json commands based on events)_<br/>
-`conreq/static/client_websockets.js` - Front-end websocket commands _(sends/receives json commands based on events)_<br/>
+`conreq/static-dev/client_websockets.js` - Front-end websocket commands _(sends/receives json commands based on events)_<br/>
 
 `conreq/apps/` - Django sub-applications _(ex. unique tabs within Conreq)_<br/>
 `conreq/core/` - Core back-end functionality _(ex. request logic, content discovery logic)_<br/>
-`conreq/static/` - CSS, JavaScript, and Image files<br/>
+`conreq/static-dev/` - CSS, JavaScript, and Image files<br/>
 `conreq/templates/` - HTML templates used by sub-application's `views.py` to generate web pages<br/>
 `conreq/utils/` - Generic functions that can be used by their respective category<br/>
 
@@ -42,10 +42,10 @@ On the server side, the URL for the Websocket is determined within `conreq/asgi.
 
 In Django, the receive and response format is most commonly JSON. This is determined based on your consumer's base class (ex. `AsyncJsonWebsocketConsumer`). This class has a built-in helper functions for parsing and sending JSON messages (ex. `send_json` and `recieve_json`).
 
-When a JSON message is from server to the client browser, it will be received by the JavaScript file `conreq/static/client_websockets.js`.
+When a JSON message is from server to the client browser, it will be received by the JavaScript file `conreq/static-dev/client_websockets.js`.
 
 ## Conreq Viewport Rendering
-Currently, the viewport (current tab you're on) is dynamically rendered through detecting when the URL hash (ex `#/settings/server/`) changes. Detection of these changes occurs in `conreq/static/js/viewport.js`
+Currently, the viewport (current tab you're on) is dynamically rendered through detecting when the URL hash (ex `#/settings/server/`) changes. Detection of these changes occurs in `conreq/static-dev/js/viewport.js`
 
 When a change is detected, the browser will fetch whatever HTML would have been at `/settings/server/` and will inject that into the viewport. Additionally, setting up any click events, and showing page transitions entirely occurs within the previously mentioned `viewport.js`.
 
@@ -53,7 +53,7 @@ _Note: All injected HTML is passed through `DOMPurify`, so therefore cannot cont
 
 ## Conreq Modal Rendering
 
-Modals (pop up boxes) that appear on the page are rendered in a similar way to the viewport, but renders occur on click events rather than URL-change events. These events exist within `conreq/static/js/modal.js` and are configured when ever the viewport has been refreshed.
+Modals (pop up boxes) that appear on the page are rendered in a similar way to the viewport, but renders occur on click events rather than URL-change events. These events exist within `conreq/static-dev/js/modal.js` and are configured when ever the viewport has been refreshed.
 
 All modals are injected into the single `#modal-container` that exists on the page from first-load. Buttons that can create a modal will contain a `data-modal-url` value, which contains the URL endpoint to the modal. The client browser will fetch the rendered HTML in order to inject it into the page.
 
