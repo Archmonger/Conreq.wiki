@@ -21,10 +21,10 @@ This guide is intended to help developers gain an understanding of how the code 
 ## Fundamental Django Design (Example Flow)
 1. The browser visits a Conreq web address
 2. Django checks what app this path belongs to by comparing the URL path (let's use the example of /discover/) with what is contained in `conreq/urls.py`
-3. Django will determine /discover/ belongs to `conreq/apps/discover/urls.py` based on our configuration.
-4. Django will check if the path continues deeper (ex. /discover/tv) by checking `conreq/apps/discover/urls.py`
-5. Django will create the HTML (a "Django View") by running the functions contained within `conreq/apps/discover/views.py`
-6. The Django view will return a HTTP response, and the built-in webserver will forward that to the browser
+3. Based on `conreq/urls.py`, Django will determine /discover/'s path belongs to `conreq/apps/discover/urls.py`.
+4. Based on `conreq/apps/discover/urls.py`, Django will determine the code to render this URL exists at `conreq/apps/discover/views.py`
+5. Django will render the HTML (a "Django View") by running the functions contained within `conreq/apps/discover/views.py`
+6. The Django webserver will determine how to forward that to the browser based on what value was returned within the view (ex. a `HttpResponse` or `JsonResponse`)
 
 **Extra Description:** Almost all of the Conreq back-end "logic" will trace back to a `views.py` file. Within this one file we import all sorts functions to help us get the job done, most of which are located within `conreq/utils/` and `conreq/core/`.
 
