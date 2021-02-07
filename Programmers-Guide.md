@@ -19,7 +19,7 @@ This guide is intended to help developers gain an understanding of how the code 
 `resources/` - Branding and other miscellaneous files<br/>
 
 ## Fundamental Django Design (Example Flow)
-1. The browser enters a Conreq web address
+1. The browser visits a Conreq web address
 2. Django checks what app this path belongs to by comparing the URL path (let's use the example of /discover/) with what is contained in `conreq/urls.py`
 3. Django will determine /discover/ belongs to `conreq/apps/discover/urls.py` based on our configuration.
 4. Django will check if the path continues deeper (ex. /discover/tv) by checking `conreq/apps/discover/urls.py`
