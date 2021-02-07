@@ -38,7 +38,7 @@ Here's a high level example of what occurs when the browser visits a URL.
 
 Websockets can be thought of as _chat messages_. A connection is formed, and "chat bubbles" are communicated back and forth between the server and client browser.
 
-On the server side, the Websocket URL endpoint is determined within `conreq/asgi.py`. In this file a URL is directly linked to a `consumer`. Conreq's consumers can be found in `conreq/utils/server_websockets.py`. At it's most fundamental level, a consumer is a Python class with a _send_ and _receive_ function.
+On the server side, the URL for the Websocket is determined within `conreq/asgi.py`. In this file, the URL is directly linked to a `consumer`. At it's most fundamental level, a consumer is a Python class with a _send_ and _receive_ function. All of Conreq's consumers can be found in `conreq/utils/server_websockets.py`.
 
 In Django, the receive and response format is most commonly JSON. This is determined based on your consumer's base class (ex. `AsyncJsonWebsocketConsumer`). This class has a built-in helper functions for parsing and sending JSON messages (ex. `send_json` and `recieve_json`).
 
