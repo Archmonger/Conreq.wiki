@@ -1,7 +1,7 @@
 ## Outline
-* Creating a Development Environment
-* Creating a Deployment Environment
-* Visual Studio Code Configuration (optional)
+* [Creating a Development Environment](https://github.com/Archmonger/Conreq/wiki/Building-Guide#creating-a-development-environment)
+* [Creating a Deployment Environment](https://github.com/Archmonger/Conreq/wiki/Building-Guide#creating-a-deployment-environment)
+* [Visual Studio Code Configuration (optional)](https://github.com/Archmonger/Conreq/wiki/Building-Guide#visual-studio-code-configuration-optional)
 
 ### Creating a Development Environment
 
@@ -22,9 +22,9 @@
 7. Create or update the database by typing `python manage.py migrate`.
 8. Type `python manage.py runserver` to run the development webserver.
 
-### Creating a Development Environment
+### Creating a Deployment Environment
 
-Follow all instructions laid out within [Creating a Development Environment](), but do not execute `python manage.py runserver`. Instead, do the following:
+Follow all instructions laid out within [Creating a Development Environment](https://github.com/Archmonger/Conreq/wiki/Building-Guide#creating-a-development-environment), but do not execute `python manage.py runserver`. Instead, do the following:
 
 1. Set your environment variable of `DEBUG` to `true`. The method of doing this will vary based on operating system.
 2. Type `python manage.py collectstatic` to move static files (CSS/JS/images) to their deployment directory.
