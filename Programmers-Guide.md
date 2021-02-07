@@ -28,7 +28,7 @@ This guide is intended to help developers gain an understanding of how the code 
 
 **Extra Description:** Almost all of the Conreq back-end "logic" will trace back to a `views.py` file. Within this one file we import all sorts functions to help us get the job done, most of which are located within `conreq/utils/` and `conreq/core/`.
 
-## The Conreq Viewport Rendering Engine
+## Conreq Viewport Rendering
 Currently, the viewport (current tab you're on) is dynamically rendered through detecting when the URL hash (ex `#/settings/server/`) changes. When a change is detected, the browser will fetch whatever HTML would have been at `/settings/server/` and will inject that into the viewport.
 
 The anything related to loading the viewport is handled by `/conreq/js/viewport.js`.
