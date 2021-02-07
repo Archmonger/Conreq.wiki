@@ -22,7 +22,9 @@
 5. Type `./venv/Scripts/activate` to enter the virtual environment.
 6. Type `pip install -r requirements.txt` to install all Python dependencies within the virtual environment.
 7. Create or update the database by typing `python manage.py migrate`.
-8. Type `python manage.py runserver` to run the development webserver.
+8. Type `python manage.py run_huey` to run the background task management system.
+9. Open a new terminal
+10. Type `python manage.py runserver` to run the development webserver.
 
 ***
 ### Creating a Production Environment
