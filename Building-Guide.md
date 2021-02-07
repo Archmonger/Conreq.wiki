@@ -3,7 +3,9 @@
 * [Creating a Production Environment](https://github.com/Archmonger/Conreq/wiki/Building-Guide#creating-a-production-environment)
 * [Visual Studio Code Configuration (optional)](https://github.com/Archmonger/Conreq/wiki/Building-Guide#visual-studio-code-configuration-optional)
 
+***
 ### Creating a Development Environment
+***
 
 #### Software
 
@@ -22,7 +24,9 @@
 7. Create or update the database by typing `python manage.py migrate`.
 8. Type `python manage.py runserver` to run the development webserver.
 
+***
 ### Creating a Production Environment
+***
 
 Follow all instructions laid out within [Creating a Development Environment](https://github.com/Archmonger/Conreq/wiki/Building-Guide#creating-a-development-environment), but do not execute `python manage.py runserver`. Instead, do the following:
 
@@ -35,7 +39,9 @@ Follow all instructions laid out within [Creating a Development Environment](htt
    * `daphne -p 8001 conreq.asgi:application` - Binds the webserver to port `8001` instead of `8000`.
    * `daphne -e ssl:8000:privateKey=key.pem:certKey=cert.pem conreq.asgi:application` - Run with Twisted parameter passthrough, allowing for SSL. **_Note: Twisted defaults to binding to `0.0.0.0`. Do not use `-p` or `-b` in this mode._**
 
+***
 ### Visual Studio Code Configuration (optional)
+***
 
 #### Visual Studio Code Extensions
 
