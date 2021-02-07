@@ -18,7 +18,12 @@ This guide is intended to help developers gain an understanding of how the code 
 `manage.py` - Django development tool _(runs the development web server, initialize the databases, etc)_<br/>
 `resources/` - Branding and other miscellaneous files<br/>
 
-## Fundamental Django Design (Example Flow)
+## Fundamental Django Design
+
+Almost all of the Conreq back-end "logic" will trace back to a `views.py` file. Within this file we import all sorts helper functions to help us render a specific URL address. Most of these helper functions are located within `conreq/utils/` and `conreq/core/`.
+
+Here's a high level example of what occurs when the browser visits a URL.
+
 1. The browser visits a Conreq web address
 2. Django checks what app this path belongs to by comparing the URL path (let's use the example of /discover/) with what is contained in `conreq/urls.py`
 3. Based on `conreq/urls.py`, Django will determine /discover/'s path belongs to `conreq/apps/discover/urls.py`.
@@ -26,22 +31,33 @@ This guide is intended to help developers gain an understanding of how the code 
 5. Django will render the HTML (a "Django View") by running the functions contained within `conreq/apps/discover/views.py`
 6. The Django webserver will determine how to forward that to the browser based on what value was returned within the view (ex. a `HttpResponse` or `JsonResponse`)
 
-**Extra Description:** Almost all of the Conreq back-end "logic" will trace back to a `views.py` file. Within this one file we import all sorts functions to help us get the job done, most of which are located within `conreq/utils/` and `conreq/core/`.
+
+
+
+## Django Websockets (django-channels library)
+
+Websockets can be thought of as _chat messages_. A connection is formed, and "chat bubbles" are communicated back and forth between the server and client browser.
+
+On the server side, the Websocket URL endpoint is determined within `conreq/asgi.py`. In this file a URL is directly linked to a `consumer`. Conreq's consumers can be found in `conreq/utils/server_websockets.py`. At it's most fundamental level, a consumer is a Python class with a _send_ and _receive_ function.
+
+In Django, the receive and response format is most commonly JSON. This is determined based on your consumer's base class (ex. `AsyncJsonWebsocketConsumer`). This class has a built-in helper functions for parsing and sending JSON messages (ex. `send_json` and `recieve_json`).
+
+When a JSON message is from server to the client browser, it will be received by the JavaScript file `conreq/static/client_websockets.js`.
 
 ## Conreq Viewport Rendering
-Currently, the viewport (current tab you're on) is dynamically rendered through detecting when the URL hash (ex `#/settings/server/`) changes. When a change is detected, the browser will fetch whatever HTML would have been at `/settings/server/` and will inject that into the viewport.
+Currently, the viewport (current tab you're on) is dynamically rendered through detecting when the URL hash (ex `#/settings/server/`) changes. Detection of these changes occurs in `conreq/static/js/viewport.js`
 
-The anything related to loading the viewport is handled by `/conreq/js/viewport.js`.
+When a change is detected, the browser will fetch whatever HTML would have been at `/settings/server/` and will inject that into the viewport. Additionally, setting up any click events, and showing page transitions entirely occurs within the previously mentioned `viewport.js`.
 
 _Note: All injected HTML is passed through `DOMPurify`, so therefore cannot contain potentially insecure elements such as iframes or JavaScript._
 
 ## Conreq Modal Rendering
 
-Modals (pop up boxes) that appear on the page are rendered in a similar way to the viewport, but renders occur on click events rather than URL-change events. These events exist within `modal.js` and are configured when ever the viewport has been refreshed.
+Modals (pop up boxes) that appear on the page are rendered in a similar way to the viewport, but renders occur on click events rather than URL-change events. These events exist within `conreq/static/js/modal.js` and are configured when ever the viewport has been refreshed.
 
-Buttons that can create a modal will contain a `data-modal-url` value, which contains the URL endpoint to the modal. The client browser will fetch the HTML from that URL then turn that into a modal.
+All modals are injected into the single `#modal-container` that exists on the page from first-load. Buttons that can create a modal will contain a `data-modal-url` value, which contains the URL endpoint to the modal. The client browser will fetch the rendered HTML in order to inject it into the page.
 
-All modals are injected into the single `#modal-container` that exists on the page from first-load.
+Additionally, setting up any click events for the new modal occurs within the previously mentioned `modal.js`.
 
 _Note: All injected HTML is passed through `DOMPurify`, so therefore cannot contain potentially insecure elements such as iframes or JavaScript._
 
