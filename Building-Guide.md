@@ -19,7 +19,7 @@
 4. Type `python -m venv venv` to create a Python virtual environment.
 5. Type `./venv/Scripts/activate` to enter the virtual environment.
 6. Type `pip install -r requirements.txt` to install all Python dependencies within the virtual environment.
-7. Create and/or update the database by typing `python manage.py migrate`.
+7. Create or update the database by typing `python manage.py migrate`.
 8. Type `python manage.py runserver` to run the development webserver.
 
 ### Creating a Development Environment
@@ -27,7 +27,7 @@
 Follow all instructions laid out within [Creating a Development Environment](), but do not execute `python manage.py runserver`. Instead, do the following:
 
 1. Set your environment variable of `DEBUG` to `true`. The method of doing this will vary based on operating system.
-2. Type `python manage.py collectstatic` to move static CSS/JS/Image files to their deployment directory.
+2. Type `python manage.py collectstatic` to move static files (CSS/JS/images) to their deployment directory.
 3. Type `python manage.py compress` to run the `django-compressor` static file compression and combiner.
 4. Type `daphne conreq.asgi:application` to run the deployment webserver on `localhost:8000`. Here's some common execution parameters:
    * `daphne conreq.asgi:application --access-log logs\access.log` - Adds an access log file.
