@@ -1,6 +1,6 @@
 ## Outline
 * [Creating a Development Environment](https://github.com/Archmonger/Conreq/wiki/Building-Guide#creating-a-development-environment)
-* [Creating a Deployment Environment](https://github.com/Archmonger/Conreq/wiki/Building-Guide#creating-a-deployment-environment)
+* [Creating a Production Environment](https://github.com/Archmonger/Conreq/wiki/Building-Guide#creating-a-production-environment)
 * [Visual Studio Code Configuration (optional)](https://github.com/Archmonger/Conreq/wiki/Building-Guide#visual-studio-code-configuration-optional)
 
 ### Creating a Development Environment
@@ -22,7 +22,7 @@
 7. Create or update the database by typing `python manage.py migrate`.
 8. Type `python manage.py runserver` to run the development webserver.
 
-### Creating a Deployment Environment
+### Creating a Production Environment
 
 Follow all instructions laid out within [Creating a Development Environment](https://github.com/Archmonger/Conreq/wiki/Building-Guide#creating-a-development-environment), but do not execute `python manage.py runserver`. Instead, do the following:
 
