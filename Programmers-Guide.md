@@ -2,7 +2,7 @@ This guide is intended to help developers gain an understanding of how the code 
 
 ## Repository Structure
 `manage.py` - Django development tool _(runs the development web server, initialize the databases, etc.)_<br/>
-`resources/` - Branding, legal, and other miscellaneous files<br/>
+`resources/` - Branding, legal documents, and other miscellaneous files<br/>
 
 `conreq/` - Main Django application<br/>
 `conreq/settings.py` - Boot-time configuration and settings<br/>
