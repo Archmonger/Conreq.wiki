@@ -39,7 +39,7 @@ Follow all instructions laid out within [Creating a Development Environment](htt
    * `daphne conreq.asgi:application --access-log logs\access.log` - Adds an access log file.
    * `daphne -b 0.0.0.0 conreq.asgi:application` - Binds the webserver to the `0.0.0.0` instead of localhost.
    * `daphne -p 8001 conreq.asgi:application` - Binds the webserver to port `8001` instead of `8000`.
-   * `daphne -e ssl:8000:privateKey=key.pem:certKey=cert.pem conreq.asgi:application` - Run with Twisted parameter passthrough, allowing for SSL. **_Note: Twisted defaults to binding to `0.0.0.0`. Do not use `-p` or `-b` in this mode._**
+   * `daphne -e ssl:8000:privateKey=key.pem:certKey=cert.pem conreq.asgi:application` - Run with Twisted parameter passthrough on port `8000`, allowing for SSL. **_Note: Twisted defaults to binding to `0.0.0.0`. Do not use `-p` or `-b` in this mode._**
 
 ***
 ### Visual Studio Code Configuration (optional)
