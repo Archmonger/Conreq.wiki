@@ -58,7 +58,7 @@ At the most fundamental level, a `consumer` is a Python class with a _send_ and 
 
 In Django, the receive and response format is most commonly JSON. This is determined based on your consumer's base class (ex. `JsonWebsocketConsumer`). These classes have built-in functions for sending and receiving JSON messages (ex. `send_json` and `recieve_json`). Overriding these functions will be where most of your Websocket logic will be written.
 
-When a JSON message is sent from server to the client browser, it will be received by the JavaScript file `conreq/static-dev/client_websockets.js` using ES6 standard JavaScript Websockets.
+When a JSON message is sent from server to the client browser, it will be received by the JavaScript file `conreq/static-dev/client_websockets.js` using ES6 standard JavaScript Websockets. This file is also the one that initiates a new Websocket communication session when the page first loads.
 
 ## How to Make Conreq Plugins
 
