@@ -25,14 +25,11 @@ Almost all of the Conreq back-end "logic" will trace back to a `views.py` file. 
 Here's a high level example of what occurs when the browser visits a URL.
 
 1. The browser visits a Conreq web address
-2. Django checks what app this path belongs to by comparing the URL path (let's use the example of /discover/) with what is contained in `conreq/urls.py`
-3. Based on `conreq/urls.py`, Django will determine /discover/'s path belongs to `conreq/apps/discover/urls.py`.
-4. Based on `conreq/apps/discover/urls.py`, Django will determine the code to render this URL exists at `conreq/apps/discover/views.py`
-5. Django will render the HTML (a "Django View") by running the functions contained within `conreq/apps/discover/views.py`
-6. The Django webserver will determine how to forward that to the browser based on what value was returned within the view (ex. a `HttpResponse` or `JsonResponse`)
-
-
-
+2. Django determines how to handle this URL by comparing the path (let's use the example of `/discover/`) with what is contained in `conreq/urls.py`
+3. Based on `conreq/urls.py`, Django determines there is another file that defines `/discover/`, and that file is `conreq/apps/discover/urls.py`.
+4. Based on `conreq/apps/discover/urls.py`, Django determines this URL is rendered by `conreq/apps/discover/views.py`
+5. Django renders the HTML (known as a `Django View`) by running the the respective view function contained within `conreq/apps/discover/views.py`
+6. The Django webserver automatically determines how to forward this rendered content to the browser based on what was returned by the view (ex. a `HttpResponse` or `JsonResponse`)
 
 ## Django Websockets (django-channels library)
 
