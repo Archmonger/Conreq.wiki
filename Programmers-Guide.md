@@ -31,18 +31,6 @@ Here's a high level example of what occurs when the browser visits a URL.
 5. Django renders the HTML (known as a `Django View`) by running the the respective view function contained within `conreq/apps/discover/views.py`
 6. The Django webserver automatically determines how to forward this rendered content to the browser based on what was returned by the view (ex. a `HttpResponse` or `JsonResponse`)
 
-## Django Websockets (django-channels library)
-
-Websockets can be thought of as _chat messages_. A connection is formed, and "chat bubbles" are communicated back and forth between the server and client browser.
-
-On the server side, the URL location of where _private chat rooms (direct messages)_ are created is determined within `conreq/asgi.py`. In this file, the URL is directly linked to a `consumer`. Django does support creating _chat groups_ with multiple clients in it, however, Conreq currently does not utilize this feature.
-
-At the most fundamental level, a `consumer` is a Python class with a _send_ and _receive_ function. All of Conreq's consumers can be found in `conreq/utils/server_websockets.py`.
-
-In Django, the receive and response format is most commonly JSON. This is determined based on your consumer's base class (ex. `JsonWebsocketConsumer`). These classes have built-in functions for sending and receiving JSON messages (ex. `send_json` and `recieve_json`). Overriding these functions will be where most of your Websocket logic will be written.
-
-When a JSON message is sent from server to the client browser, it will be received by the JavaScript file `conreq/static-dev/client_websockets.js` using ES6 standard JavaScript Websockets.
-
 ## Conreq Viewport Rendering
 Currently, the viewport (current tab you're on) is dynamically rendered through detecting when the URL hash (ex `#/settings/server/`) changes. Detection of these changes occurs in `conreq/static-dev/js/viewport.js`
 
@@ -59,6 +47,18 @@ All modals are injected into the single `#modal-container` that exists on the pa
 Additionally, setting up any click events for the new modal occurs within the previously mentioned `modal.js`.
 
 _Note: All injected HTML is passed through `DOMPurify`, so therefore cannot contain potentially insecure elements such as iframes or JavaScript._
+
+## Django Websockets (django-channels library)
+
+Websockets can be thought of as _chat messages_. A connection is formed, and "chat bubbles" are communicated back and forth between the server and client browser.
+
+On the server side, the URL location of where _private chat rooms (direct messages)_ are created is determined within `conreq/asgi.py`. In this file, the URL is directly linked to a `consumer`. Django does support creating _chat groups_ with multiple clients in it, however, Conreq currently does not utilize this feature.
+
+At the most fundamental level, a `consumer` is a Python class with a _send_ and _receive_ function. All of Conreq's consumers can be found in `conreq/utils/server_websockets.py`.
+
+In Django, the receive and response format is most commonly JSON. This is determined based on your consumer's base class (ex. `JsonWebsocketConsumer`). These classes have built-in functions for sending and receiving JSON messages (ex. `send_json` and `recieve_json`). Overriding these functions will be where most of your Websocket logic will be written.
+
+When a JSON message is sent from server to the client browser, it will be received by the JavaScript file `conreq/static-dev/client_websockets.js` using ES6 standard JavaScript Websockets.
 
 ## How to Make Conreq Plugins
 
