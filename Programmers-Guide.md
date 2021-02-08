@@ -9,8 +9,8 @@ This guide is intended to help developers gain an understanding of how the code 
 `conreq/utils/server_websockets.py` - Back-end websocket commands _(sends/receives json)_<br/>
 `conreq/static-dev/client_websockets.js` - Front-end websocket commands _(sends/receives json)_<br/>
 
-`conreq/apps/` - Django sub-applications _(ex. unique tabs within Conreq)_<br/>
-`conreq/core/` - Core back-end functionality _(ex. request logic, content discovery logic)_<br/>
+`conreq/apps/` - Django sub-applications _(typically a unique tab within Conreq)_<br/>
+`conreq/core/` - Core back-end functionality _(request logic, content discovery logic, etc.)_<br/>
 `conreq/static-dev/` - CSS, JavaScript, and Image files<br/>
 `conreq/templates/` - HTML templates used by sub-application's `views.py` to generate web pages<br/>
 `conreq/utils/` - Generic functions that can be used by their respective category<br/>
