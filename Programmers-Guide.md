@@ -1,6 +1,8 @@
 This guide is intended to help developers gain an understanding of how the code in Conreq works together to make a functional application.
 
 ## Repository Structure
+`manage.py` - Django development tool _(runs the development web server, initialize the databases, etc.)_<br/>
+`resources/` - Branding, legal, and other miscellaneous files<br/>
 
 `conreq/` - Main Django application<br/>
 `conreq/settings.py` - Boot-time configuration and settings<br/>
@@ -14,9 +16,6 @@ This guide is intended to help developers gain an understanding of how the code 
 `conreq/static-dev/` - CSS, JavaScript, and Image files<br/>
 `conreq/templates/` - HTML templates used by sub-application's `views.py` to generate web pages<br/>
 `conreq/utils/` - Generic functions that can be used by their respective category<br/>
-
-`manage.py` - Django development tool _(runs the development web server, initialize the databases, etc)_<br/>
-`resources/` - Branding and other miscellaneous files<br/>
 
 ## Fundamental Django Design
 
