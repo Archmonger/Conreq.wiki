@@ -49,7 +49,7 @@ _Note: All injected HTML is passed through `DOMPurify`, so therefore cannot cont
 
 ## Django Websockets (django-channels library)
 
-Websockets can be thought of as _chat messages_. A connection is formed, and _chat bubbles_ are communicated back and forth between the server and client browser.
+Websockets exist alongside the normal HTTP requests (ex. viewport rendering). They can be thought of as a way of the server and client communication via _chat messages_. When the page first loads, a connection to a _chat room_ is formed, and _chat bubbles_ are communicated back and forth between the server and client browser.
 
 On the server side, the URL location of where _private chat rooms (direct messages)_ are created is determined within `conreq/asgi.py`. In this file, the URL is directly linked to a `consumer`. Django does support creating _chat groups_ with multiple clients in it, however, Conreq currently does not utilize this feature.
 
