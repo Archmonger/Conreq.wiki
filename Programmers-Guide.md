@@ -1,7 +1,7 @@
 This guide is intended to help developers gain an understanding of how the code in Conreq works together to make a functional application.
 
 ## Repository Structure
-`manage.py` - Django development tool _(runs the development web server, initialize the databases, etc.)_<br/>
+`manage.py` - Django development tool _(runs the development web server, initialize the databases, [etc.](https://docs.djangoproject.com/en/3.1/ref/django-admin/)_<br/>
 `resources/` - Branding, legal documents, and other miscellaneous files<br/>
 
 `conreq/` - Main Django application<br/>
