@@ -33,9 +33,9 @@
 Follow all instructions laid out within [Creating a Development Environment](https://github.com/Archmonger/Conreq/wiki/Building-Guide#creating-a-development-environment), but do not execute `python manage.py runserver`. Instead, do the following:
 
 1. Set your environment variable of `DEBUG` to `false`. The method of doing this will vary based on operating system.
-2. Type `python manage.py collectstatic` to move static files (CSS/JS/images) to their deployment directory.
+2. Type `python manage.py collectstatic` to move static files (CSS/JS/images) to their production directory.
 3. Type `python manage.py compress` to run the `django-compressor` static file compression and combiner.
-4. Type `daphne conreq.asgi:application` to run the deployment webserver on `localhost:8000`. Here's some common execution parameters:
+4. Type `daphne conreq.asgi:application` to run the production webserver on `localhost:8000`. Here's some common execution parameters:
    * `daphne conreq.asgi:application --access-log logs\access.log` - Adds an access log file.
    * `daphne -b 0.0.0.0 conreq.asgi:application` - Binds the webserver to the `0.0.0.0` instead of localhost.
    * `daphne -p 8001 conreq.asgi:application` - Binds the webserver to port `8001` instead of `8000`.
