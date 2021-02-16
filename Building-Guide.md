@@ -34,7 +34,7 @@ Follow all instructions laid out within [Creating a Development Environment](htt
 
 1. Set your environment variable of `DEBUG` to `false`. The method of doing this will vary based on operating system.
 2. Type `python manage.py collectstatic` to move static files (CSS/JS/images) to their production directory.
-3. Type `python manage.py compress` to run the `django-compressor` static file compression and combiner.
+3. Type `python manage.py compress` to merge and compress static files.
 4. Type `daphne conreq.asgi:application` to run the production webserver on `localhost:8000`. Here's some common execution parameters:
    * `daphne conreq.asgi:application --access-log logs\access.log` - Adds an access log file.
    * `daphne -b 0.0.0.0 conreq.asgi:application` - Binds the webserver to the `0.0.0.0` instead of localhost.
