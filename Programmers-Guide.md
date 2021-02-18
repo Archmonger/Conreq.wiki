@@ -53,7 +53,7 @@ Websockets exist alongside the normal HTTP requests (ex. viewport rendering). Th
 
 On the server side, the URL location of where _private chat rooms (direct messages)_ are created is determined within `conreq/asgi.py`. In this file, the URL is directly linked to a `consumer`. Django does support creating _chat groups_ with multiple clients in it, however, Conreq currently does not utilize this feature.
 
-At the most fundamental level, a `consumer` is a Python class with a _send_ and _receive_ function. All of Conreq's consumers can be found in `conreq/utils/server_websockets.py`.
+At the most fundamental level, a `consumer` is a Python class with a _send_ and _receive_ function. All of Conreq's consumers can be found in `conreq/core/server_websockets.py`.
 
 In Django, the receive and response format is most commonly JSON. This is determined based on your consumer's base class (ex. `JsonWebsocketConsumer`). These classes have built-in functions for sending and receiving JSON messages (ex. `send_json` and `recieve_json`). Overriding these functions will be where most of your Websocket logic will be written.
 
